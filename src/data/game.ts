@@ -2,7 +2,6 @@ import { RAW } from "./generated";
 
 export const A = "/assets";
 
-// ───────────────────────────── shared ─────────────────────────────
 export const PLAYER_COLORS = ["#ff3b3b", "#3b9bff", "#a855f7", "#ff8a1f"] as const;
 export const PLAYER_NAMES = ["PLAYER 1", "PLAYER 2", "PLAYER 3", "PLAYER 4"] as const;
 export const MAX_HP = 3;
@@ -15,7 +14,6 @@ export const RARITY = {
 } as const;
 export type Rarity = keyof typeof RARITY;
 
-// ───────────────────────────── characters ─────────────────────────────
 const NAMES: Record<string, string> = {
   angry: "Angry", melow: "Melow", bandel: "Bandel", ninja: "Ninja",
   calm: "Calm", baik: "Baik", silat: "Silat", mime: "Mime",
@@ -51,7 +49,6 @@ export const CHARACTERS: Character[] = RAW.characters.map((c, i) => ({
 
 export const charSkinImg = (charId: string, skinId: string) => `${A}/skins/${charId}/${skinId}.webp`;
 
-// ───────────────────────────── weapons ─────────────────────────────
 export type WeaponId = "smith" | "kurval" | "flamer" | "scream" | "pistol" | "knife";
 export type Weapon = {
   id: WeaponId;
@@ -59,7 +56,7 @@ export type Weapon = {
   kind: "gun" | "melee";
   selectable: boolean;
   damage: number;
-  ammo: number; // -1 = unlimited
+  ammo: number;
   cooldown: number;
   bulletSpeed: number;
   auto: boolean;
@@ -128,16 +125,13 @@ export const WEAPONS: Weapon[] = (["smith", "kurval", "flamer", "scream", "pisto
   };
 });
 
-/** Muzzle height as a fraction of the weapon sprite (measured from the artwork; the tip is always at the right edge). */
 export const MUZZLE: Record<WeaponId, number> = { smith: 0.32, kurval: 0.226, flamer: 0.235, scream: 0.429, pistol: 0.171, knife: 0.624 };
 
-/** width / height of each sprite, so the stage can size every weapon identically. */
 export const ASPECT: Record<WeaponId, number> = { smith: 520 / 192, kurval: 520 / 179, flamer: 520 / 172, scream: 520 / 99, pistol: 464 / 325, knife: 500 / 89 };
 
 export const weaponImg = (id: WeaponId, player = 0) => `${A}/guns/p${player + 1}/${id}.webp`;
 export const hitsToKill = (w: Weapon) => Math.ceil(MAX_HP / w.damage - 1e-6);
 
-// ───────────────────────────── arenas ─────────────────────────────
 export type Hazard = { icon: string; name: string; text: string };
 export type Arena = {
   id: string;
@@ -203,7 +197,6 @@ export const DENSITIES = [
   { name: "Extreme", text: "A packed arena with even tighter trap timing." },
 ];
 
-// ───────────────────────────── power-ups ─────────────────────────────
 export type PowerUp = {
   id: string;
   name: string;
@@ -237,14 +230,12 @@ export const PU_AMOUNTS = [
   { name: "Chaos", min: 1.5, max: 3, cap: 5 },
 ];
 
-// ───────────────────────────── match rules ─────────────────────────────
 export const TEAM_NERF = [
   { label: "Balanced", dmg: 100, rate: 100, speed: 100, jump: 100 },
   { label: "+1 bigger than smallest", dmg: 85, rate: 91, speed: 96, jump: 100 },
   { label: "+2 bigger than smallest", dmg: 70, rate: 82, speed: 92, jump: 97 },
 ];
 
-// ───────────────────────────── campaign ─────────────────────────────
 export const CHAPTERS = RAW.chapterNames.map((name, i) => ({
   n: i + 1,
   name,
@@ -323,7 +314,6 @@ export const GRADES = [
   { letter: "C", stars: 1, text: "1 star: you cleared the level." },
 ];
 
-// ───────────────────────────── shop ─────────────────────────────
 export const CHAR_SKINS = RAW.charSkins.map((s) => ({ ...s, rarity: s.rarity as Rarity }));
 export const WEAPON_SKINS = Object.fromEntries(
   Object.entries(RAW.weaponSkins).map(([w, list]) => [
@@ -334,14 +324,12 @@ export const WEAPON_SKINS = Object.fromEntries(
 export const ACCESSORIES = RAW.accessories.map((a) => ({ ...a, rarity: a.rarity as Rarity, slot: a.slot as "head" | "face" | "neck" | "back", img: `${A}/acc/${a.id}.webp` }));
 export const SLOTS = ["head", "face", "neck", "back"] as const;
 
-// ───────────────────────────── controls ─────────────────────────────
 export const KEYMAP = [
   { left: "A", right: "D", up: "W", down: "S", shoot: "F", knife: "G" },
   { left: "←", right: "→", up: "↑", down: "↓", shoot: "/", knife: "." },
   { left: "J", right: "L", up: "I", down: "K", shoot: "H", knife: "U" },
   { left: "Num 4", right: "Num 6", up: "Num 8", down: "Num 5", shoot: "Num 0", knife: "Num ." },
 ];
-/** KeyboardEvent.code → [player, action] for live key-press demo */
 export const KEYCODES: Record<string, [number, string]> = {
   KeyA: [0, "left"], KeyD: [0, "right"], KeyW: [0, "up"], KeyS: [0, "down"], KeyF: [0, "shoot"], KeyG: [0, "knife"],
   ArrowLeft: [1, "left"], ArrowRight: [1, "right"], ArrowUp: [1, "up"], ArrowDown: [1, "down"], Slash: [1, "shoot"], Period: [1, "knife"],
@@ -366,31 +354,17 @@ export const SETTINGS_LIST = [
   "Music volume", "Sound FX volume", "Vibration", "Screen shake", "Fullscreen", "Show FPS", "FPS limit (30 / 60 / 90 / 120 / 240 / unlimited)",
 ];
 
-// ───────────────────────────── links ─────────────────────────────
 export const LINKS = {
   tiktok: "https://www.tiktok.com/@equinox.interactive",
   instagram: "https://www.instagram.com/equinox.interactive/",
   x: "https://x.com/EquinoxIntratve",
-  /** GitHub Issues: tombol "Report an issue" di halaman Download */
   issues: "https://github.com/EquinoxInteractive/BoxSiegeGodot/issues",
 };
 
-/**
- * Download otomatis (GitHub Releases).
- *
- * Link di bawah memakai alamat "latest" milik GitHub, jadi SELALU menunjuk ke rilis terbaru.
- * Setiap kali Anda membuat rilis baru di GitHub, tombol download di website ikut berpindah
- * ke rilis itu tanpa mengubah kode atau deploy ulang. Syaratnya cuma satu:
- * NAMA FILE di setiap rilis harus sama dengan ASSET_NAMES di bawah.
- *
- * Selain itu website membaca info rilis terbaru lewat GitHub API (versi, tanggal, ukuran file).
- * Kalau API gagal / terkena batas, tombol tetap bekerja lewat link "latest" ini.
- */
 export const REPO = { owner: "EquinoxInteractive", name: "BoxSiegeGodot" } as const;
 export const RELEASES_URL = `https://github.com/${REPO.owner}/${REPO.name}/releases`;
 export const LATEST_API = `https://api.github.com/repos/${REPO.owner}/${REPO.name}/releases/latest`;
 
-/** Nama file yang di-upload di setiap rilis (harus konsisten antar rilis). Windows = .exe, macOS = .zip, Linux = .x86_64 */
 export const ASSET_NAMES = {
   windows: "BoxSiege-windows.exe",
   macos: "BoxSiege-macos.zip",
@@ -404,22 +378,11 @@ export const DOWNLOAD = {
   linux: `${LATEST_DL}/${ASSET_NAMES.linux}`,
 } as const;
 
-// ───────────────────────────── game status (BETA / RELEASE) ─────────────────────────────
-/**
- * ➜ UBAH SATU BARIS INI SAJA untuk mengganti status seluruh website:
- *
- *      export const GAME_STATUS: GameStatus = "beta";       // badge "Beta", tombol "Download Beta", banner peringatan beta
- *      export const GAME_STATUS: GameStatus = "released";   // badge "Released", tombol "Download", tanpa kata beta
- *
- *  Semua teks, badge, tombol, banner di Home, Download, Footer dan Hero ikut berubah otomatis.
- */
 export type GameStatus = "beta" | "released";
 export const GAME_STATUS: GameStatus = "released";
 
-/** true selama status masih beta (dipakai komponen untuk menampilkan/menyembunyikan teks beta) */
 export const IS_BETA: boolean = (GAME_STATUS as GameStatus) === "beta";
 
-/** Kata tambahan untuk tombol / judul: " Beta" saat beta, "" saat rilis */
 export const BETA_WORD: string = IS_BETA ? " Beta" : "";
 
 export const STATUS_INFO: Record<GameStatus, { label: string; color: string; cta: string; notice: string }> = {

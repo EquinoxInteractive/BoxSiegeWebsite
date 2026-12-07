@@ -16,7 +16,6 @@ function get(url: string) {
   return a;
 }
 
-/** Play a one-shot sound effect (assets/sfx/<name>.mp3). Overlapping plays are cloned. */
 export function sfx(name: string, volume = 0.6, rate = 1) {
   if (!sfxOn) return;
   playUrl(`${A}/sfx/${name}.mp3`, volume, rate);
@@ -32,7 +31,6 @@ export function playUrl(url: string, volume = 0.6, rate = 1) {
     a.currentTime = 0;
     void a.play().catch(() => {});
   } catch {
-    /* autoplay blocked or unsupported - ignore */
   }
 }
 

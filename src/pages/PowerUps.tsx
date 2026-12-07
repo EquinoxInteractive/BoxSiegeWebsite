@@ -42,7 +42,6 @@ export function PowerUps() {
             style={{ borderColor: `${p.color}55` }}>
             <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full blur-3xl" style={{ background: p.color, opacity: 0.25 }} />
 
-            {/* header: judul kiri, nomor urut kanan */}
             <div className="relative flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="font-ui text-xs uppercase tracking-[0.4em]" style={{ color: p.color }}>{p.campaignOnly ? "Campaign only" : "Versus & campaign"}</p>
@@ -53,7 +52,6 @@ export function PowerUps() {
               </p>
             </div>
 
-            {/* stage: ikon besar di tengah, mengisi seluruh sisa tinggi */}
             <div className="relative flex min-h-[190px] flex-1 items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/30">
               <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 50%, ${p.color}55, transparent 62%)` }} />
               <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "28px 28px" }} />
@@ -67,7 +65,6 @@ export function PowerUps() {
 
             <p className="relative text-base leading-relaxed text-white/80 md:text-lg">{p.text}</p>
 
-            {/* statistik: 3 kolom sama lebar */}
             <div className="relative grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3">
               {[
                 { label: "Duration", value: p.duration, Icon: Clock },

@@ -29,13 +29,10 @@ for n in ['title','heart','coin','infinite']:
     webp(G+f'sprites/ui/{n}.png',O+f'ui/{n}.webp',maxw=1024 if n=='title' else 256)
 Image.open('/home/claude/game/icon.jpg').convert('RGB').resize((192,192)).save('/home/claude/site/public/favicon.png')
 Image.open('/home/claude/game/icon.jpg').convert('RGB').save(O+'ui/icon.jpg',quality=88)
-# fonts
 mk(O+'font/x')
 for f in ['badaboom.ttf','lilita_one.ttf','digital7.ttf']: shutil.copy(G+'fonts/'+f,O+'font/'+f)
-# music
 mk(O+'music/x')
 for n in ['menu','campaign','game','boss']: shutil.copy(G+f'music/music_{n}.ogg',O+f'music/{n}.ogg')
-# audio -> mp3
 def mp3(src,dst,br='56k'):
     if os.path.exists(dst) and os.path.getsize(dst)>0: return
     mk(dst); subprocess.run(['ffmpeg','-y','-loglevel','error','-i',src,'-ac','1','-b:a',br,dst],check=True)

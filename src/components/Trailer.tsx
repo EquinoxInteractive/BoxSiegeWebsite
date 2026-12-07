@@ -5,22 +5,6 @@ import { Reveal } from "./ui";
 import { StatusBadge } from "./StatusBadge";
 import thumbnail from "@/assets/foto/thumbnail.png";
 
-/**
- * ─── HOW TO SET YOUR VIDEO ────────────────────────────────────────────────────
- *  Change ONLY the PREVIEW_VIDEO line below. The type is detected automatically:
- *
- *  1. LOCAL FILE   "/assets/video/preview.mp4"                       (file in public/assets/video/)
- *  2. YOUTUBE      "https://www.youtube.com/watch?v=XXXXXXXXXXX"     (also youtu.be/…, /shorts/…, /live/…)
- *  3. GOOGLE DRIVE "https://drive.google.com/file/d/FILE_ID/view"    (share it as "Anyone with the link")
- *  4. DIRECT LINK  "https://example.com/video.mp4"                   (any link ending in .mp4 / .webm / .ogg / .mov)
- *
- *  Leave it as "" to show the "coming soon" placeholder.
- *
- *  THUMBNAIL: PREVIEW_POSTER di bawah dipakai untuk SEMUA jenis video
- *  (lokal, YouTube, Google Drive, direct link). Untuk mengganti fotonya,
- *  timpa file src/assets/foto/thumbnail.png dengan foto baru (nama file sama).
- * ────────────────────────────────────────────────────────────────────────────── */
-// export const PREVIEW_VIDEO: string = `${A}/video/preview.mp4`;
 export const PREVIEW_VIDEO: string = "https://drive.google.com/file/d/1tQpIGpuyPyJLm1apSF4Mr9ykE_CCs8sC/preview";
 
 const PREVIEW_POSTER: string = thumbnail;

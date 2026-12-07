@@ -58,7 +58,6 @@ export function Arsenal() {
                 className="relative -translate-x-[14%]" style={{ width: `min(${Math.round(Math.min(330, 150 * ASPECT[id]))}px, 56vw)` }}>
                 <img src={img} alt={w.name} className="px block h-auto w-full drop-shadow-[0_16px_0_rgba(0,0,0,0.4)]" draggable={false} />
                 {w.kind === "gun" && (
-                  /* anchor sits exactly on the muzzle: right edge, measured height */
                   <span className="pointer-events-none absolute" style={{ left: "100%", top: `${MUZZLE[id] * 100}%` }}>
                     <motion.span key={`f${shots}`} initial={{ opacity: shots ? 1 : 0, scale: 0.3 }} animate={{ opacity: 0, scale: 1.5 }} transition={{ duration: 0.22 }}
                       className="absolute h-14 w-14 -translate-x-1/2 -translate-y-1/2 rounded-full" style={{ background: `radial-gradient(circle, #fff 0%, ${bulletColor} 35%, transparent 70%)` }} />

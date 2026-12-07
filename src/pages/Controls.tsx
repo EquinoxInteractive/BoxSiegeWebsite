@@ -10,7 +10,6 @@ type K = { c?: string; l: string; w?: number; h?: number };
 const L = (ch: string): K => ({ c: `Key${ch}`, l: ch });
 const row = (s: string) => s.split("").map(L);
 
-/** Real keyboard geometry (1u = one standard key). Only the keys the game uses are bound. */
 const MAIN: K[][] = [
   [{ l: "Tab", w: 1.5 }, ...row("QWERTYUIOP"), { l: "[" }, { l: "]" }, { l: "\\", w: 1.5 }],
   [{ l: "Caps", w: 1.75 }, ...row("ASDFGHJKL"), { l: ";" }, { l: "'" }, { l: "Enter", w: 2.25 }],
@@ -35,7 +34,6 @@ const ACT: Record<string, string> = { left: "LEFT", right: "RIGHT", up: "JUMP", 
 
 type Press = (id: string, isDown: boolean) => void;
 
-/** Pointer handlers that make a bound key or keycap pressable by mouse or finger. */
 function pressable(id: string, onPress?: Press) {
   if (!onPress) return {};
   const up = () => onPress(id, false);
@@ -97,7 +95,6 @@ function Keyboard({ down, focus, onPress }: { down: Set<string>; focus: number |
   );
 }
 
-/** Movement keys drawn as an inverted-T, exactly how the fingers sit on the keyboard. */
 function PlayerPad({ p, down, active, onFocus, onPress }: { p: number; down: Set<string>; active: boolean; onFocus: (v: number | null) => void; onPress: Press }) {
   const m = KEYMAP[p];
   const color = PLAYER_COLORS[p];
@@ -138,7 +135,6 @@ export function Controls() {
   const [down, setDown] = useState<Set<string>>(new Set());
   const [last, setLast] = useState("");
   const [focus, setFocus] = useState<number | null>(null);
-  /** one place that lights a key up: used by the real keyboard and by taps / clicks */
   const trigger = (p: number, act: string, isDown: boolean, repeat = false) => {
     const k = `${p}-${act}`;
     setDown((s) => { const n = new Set(s); if (isDown) n.add(k); else n.delete(k); return n; });

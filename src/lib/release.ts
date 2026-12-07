@@ -1,8 +1,3 @@
-/**
- * Info rilis terbaru dari GitHub (versi, tanggal, link & ukuran file per platform).
- * Hasil disimpan 10 menit di sessionStorage supaya tidak memanggil API berulang.
- * Kalau gagal (offline, rate limit), hook mengembalikan null dan website memakai link "latest" bawaan.
- */
 import { useEffect, useState } from "react";
 import { LATEST_API } from "@/data/game";
 
@@ -72,9 +67,9 @@ export function useLatestRelease(): ReleaseInfo | null {
         const parsed = raw ? parse(raw) : null;
         if (!parsed) return;
         setInfo(parsed);
-        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), info: parsed })); } catch { /* abaikan */ }
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), info: parsed })); } catch {}
       })
-      .catch(() => { /* offline / rate limit: pakai link latest bawaan */ });
+      .catch(() => {});
     return () => ctrl.abort();
   }, [info]);
 

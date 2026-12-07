@@ -8,13 +8,7 @@ import Home from "@/pages/Home";
 import { ARENAS } from "@/data/game";
 import { PAGES } from "@/data/pages";
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * Pages. Every page except Home is its own chunk. The route table below is used
- * twice: React.lazy for a first visit / deep link, and by the page transition,
- * which downloads the next page while the cover slides in and keeps the loaded
- * component, so the swap is fully synchronous (no "Loading" flash, no empty gap).
- * ──────────────────────────────────────────────────────────────────────────── */
-type Route = { load: () => Promise<unknown>; pick: (m: any) => ComponentType }; // eslint-disable-line @typescript-eslint/no-explicit-any
+type Route = { load: () => Promise<unknown>; pick: (m: any) => ComponentType };
 
 const ROUTES: Record<string, Route> = {
   "/modes": { load: () => import("@/pages/Modes"), pick: (m) => m.Modes },
@@ -36,10 +30,9 @@ const routeId = (pathname: string) => {
   return k === "/" ? "/" : ROUTES[k] ? k : "*";
 };
 
-const loaded = new Map<string, ComponentType>(); // components whose chunk has arrived
-const lazies = new Map<string, ComponentType>(); // React.lazy fallbacks (first visit only)
+const loaded = new Map<string, ComponentType>();
+const lazies = new Map<string, ComponentType>();
 
-/** Resolves the component for a path. Loaded pages render synchronously. */
 function componentFor(pathname: string): ComponentType {
   const id = routeId(pathname);
   if (id === "/") return Home;
@@ -54,25 +47,9 @@ function componentFor(pathname: string): ComponentType {
   return lz;
 }
 
-/* ─────────────────────────────────────────────────────────────────────────────
- * Page transition
- *
- * The old version swapped the page instantly and only hid it behind opacity: 0
- * while the wipe was still sliding in, so the old page vanished BEFORE it was
- * covered (a blank flash), the new page popped in at almost the exact moment
- * the screen became fully covered (a flicker), and a slow chunk showed
- * "Loading" after the wipe had already gone.
- *
- * Now it is a proper sequence, driven by one state machine in <Layout>:
- *   1. COVER   the slash slides in over the OLD page (chunk + images preload)
- *   2. HOLD    fully covered: logo shown, waits for the chunk (max 10 s)
- *   3. SWAP    new page mounts under the cover, scroll jumps to top
- *   4. REVEAL  the slash slides out and uncovers the NEW page
- * Clicking another link at any point simply restarts the sequence cleanly.
- * ──────────────────────────────────────────────────────────────────────────── */
-const START = -115; // panel fully off-screen on the left (percent of its own width)
-const COVER = -25;  // panel covers the whole viewport
-const END = 65;     // panel fully off-screen on the right
+const START = -115;
+const COVER = -25;
+const END = 65;
 const COVER_MS = 900;
 const HOLD_MS = 280;
 const REVEAL_MS = 1100;
@@ -98,7 +75,6 @@ function preloadImage(src: string) {
   });
 }
 
-/** Downloads everything the next page needs. Never rejects; reports how it went. */
 async function prepare(pathname: string): Promise<"ok" | "failed" | "slow"> {
   const id = routeId(pathname);
   const def = PAGES.find((p) => p.path === norm(pathname));
@@ -106,7 +82,6 @@ async function prepare(pathname: string): Promise<"ok" | "failed" | "slow"> {
   const chunk = id === "/" || loaded.has(id)
     ? Promise.resolve()
     : ROUTES[id].load().then((m) => { loaded.set(id, ROUTES[id].pick(m)); });
-  // the page header backdrop: wait for it, but never longer than 1.2 s
   const images = Promise.race([Promise.all(arena ? [preloadImage(arena.bg), preloadImage(arena.floor)] : []), wait(1200)]);
   return Promise.race([
     Promise.all([chunk, images]).then(() => "ok" as const, () => "failed" as const),
@@ -114,7 +89,6 @@ async function prepare(pathname: string): Promise<"ok" | "failed" | "slow"> {
   ]);
 }
 
-/** After a new deploy an open tab can ask for a chunk that no longer exists. One hard reload fixes it. */
 function reloadOnce() {
   try {
     const last = Number(sessionStorage.getItem("bs-reload") ?? 0);
@@ -161,7 +135,7 @@ function Loading() {
 
 function Layout() {
   const location = useLocation();
-  const [shown, setShown] = useState(location); // the location that is actually on screen
+  const [shown, setShown] = useState(location);
 
   const shownPath = useRef(location.pathname);
   const busy = useRef(false);
@@ -173,14 +147,10 @@ function Layout() {
   const seg = useRef<{ from: number; to: number; anim: Animation } | null>(null);
   const logoAnim = useRef<Animation | null>(null);
 
-  // we handle scroll ourselves (always start a page at the top)
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   }, []);
 
-  // the transition state machine: runs whenever the router location changes.
-  // The panel is animated with the Web Animations API, so it runs on the GPU
-  // compositor and stays smooth even while React is busy mounting the next page.
   useEffect(() => {
     const dest = location;
     if (dest.pathname === shownPath.current && !busy.current) return;
@@ -215,9 +185,8 @@ function Layout() {
 
     void (async () => {
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const ready = prepare(dest.pathname); // starts downloading right away
+      const ready = prepare(dest.pathname);
 
-      // 1. COVER: the slash slides over the OLD page
       if (!reduce && panel.current) {
         const accent = PAGES.find((pg) => pg.path === norm(dest.pathname))?.accent ?? "#ffd23f";
         panel.current.style.setProperty("--tx-accent", accent);
@@ -232,7 +201,6 @@ function Layout() {
         } else {
           fadeLogo(1, 300);
         }
-        // 2. HOLD: fully covered
         await wait(HOLD_MS);
         if (!alive()) return;
       }
@@ -241,7 +209,6 @@ function Layout() {
       if (!alive()) return;
       if (result === "failed" && reloadOnce()) return;
 
-      // 3. SWAP under the cover: commit synchronously, then give the new page a moment to paint
       if (dest.pathname !== shownPath.current) {
         shownPath.current = dest.pathname;
         flushSync(() => setShown(dest));
@@ -251,7 +218,6 @@ function Layout() {
       await wait(80);
       if (!alive()) return;
 
-      // 4. REVEAL: the slash slides out and uncovers the NEW page
       if (!reduce && panel.current) {
         fadeLogo(0, 380);
         const ok = await sweep(COVER, END, REVEAL_MS);
@@ -267,7 +233,6 @@ function Layout() {
     })();
   }, [location]);
 
-  // new page: jump to the top before it is painted, and move focus for keyboard / screen-reader users
   useLayoutEffect(() => {
     if (scrolledFor.current === shown.pathname) return;
     scrolledFor.current = shown.pathname;
@@ -282,7 +247,6 @@ function Layout() {
       <Background />
       <Nav />
 
-      {/* the slash that wipes across the screen between pages */}
       <div
         ref={panel}
         aria-hidden

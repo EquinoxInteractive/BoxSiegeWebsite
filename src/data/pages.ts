@@ -6,16 +6,11 @@ export type PageDef = {
   label: string;
   icon: LucideIcon;
   accent: string;
-  /** one-line teaser used on the home grid, nav menu and prev/next tiles */
   blurb: string;
-  /** big number + caption shown on the home grid */
   count: string;
   countLabel: string;
-  /** arena id whose backdrop dresses this page */
   stage: string;
-  /** short facts shown under the page title */
   facts: string[];
-  /** <meta name="description"> */
   desc: string;
 };
 
@@ -106,7 +101,6 @@ export const PAGES: PageDef[] = [
   },
 ];
 
-/** Pages shown as links in the header (Download has its own button). */
 export const NAV_PAGES = PAGES.filter((p) => p.id !== "download");
 
 export const pageById = (id: string): PageDef => {
@@ -115,5 +109,4 @@ export const pageById = (id: string): PageDef => {
   return p;
 };
 
-/** Reading order used by the prev / next tiles. */
 export const SEQUENCE: PageDef[] = [HOME, ...PAGES];

@@ -34,7 +34,6 @@ export function Fighters() {
     <Page id="fighters" title="24 fighters" wide
       intro="Every box has its own face, voice and attitude. Any fighter can be used by any player - you just can't pick the same one twice. 16 originals plus 8 brand-new faces.">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        {/* viewer */}
         <div className="panel relative overflow-hidden p-4 sm:p-5 md:p-8">
           <div className="absolute inset-0 opacity-45" style={{ background: `url(${arena.bg}) center/cover`, imageRendering: "pixelated" }} />
           <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 50% 55%, ${c.color}55, transparent 60%), linear-gradient(180deg, rgba(11,11,28,0.55), rgba(11,11,28,0.92))` }} />
@@ -91,7 +90,6 @@ export function Fighters() {
           </div>
         </div>
 
-        {/* roster grid */}
         <div>
           <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 sm:gap-2.5">
             {CHARACTERS.map((ch, i) => {

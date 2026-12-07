@@ -7,9 +7,6 @@ import { Page } from "@/components/Page";
 import { Reveal, popIn, stagger } from "@/components/ui";
 import { sfx } from "@/lib/audio";
 
-
-
-
 const FLOW = [
   { icon: Gamepad2, title: "Main Menu", text: "Campaign, Versus, Controls, Settings or Quit - plus Shop and Inventory docked on the right. Everything works with mouse, keyboard or controller." },
   { icon: Users, title: "How many players?", text: "Pick 2, 3 or 4 players. Controllers are assigned automatically in the order they connect." },
@@ -98,7 +95,6 @@ export function Modes() {
         </motion.div>
       </AnimatePresence>
 
-      {/* match flow */}
       <Reveal className="mt-16 sm:mt-24">
         <h3 className="text-center font-display text-4xl md:text-6xl">From menu to match</h3>
         <p className="mt-2 text-center text-white/60">Tap a step to see what happens.</p>
@@ -135,7 +131,6 @@ export function Modes() {
         </div>
       </Reveal>
 
-      {/* extras */}
       <motion.ul variants={stagger} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-60px" }} className="mt-14 grid gap-3 sm:mt-20 sm:grid-cols-2 sm:gap-4 lg:grid-cols-5">
         {EXTRAS.map((e) => {
           const I = e.icon;
